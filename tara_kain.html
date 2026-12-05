@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#382653">
+  <title>Hungry TIPian — Interactive Food Map</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <link rel="stylesheet" href="hungry.css">
+</head>
+
+<body>
+  <main class="app-shell">
+
+    <header class="topbar">
+
+      <a class="brand" href="#" aria-label="Hungry TIPian home">
+        <img class="brand-logo" src="logo.png" alt="Hungry TIPian logo">
+
+        <span class="brand-copy">
+          <strong>Hungry TIPian</strong>
+          <small>INTERACTIVE FOOD MAP</small>
+        </span>
+      </a>
+
+      <label class="search-wrap">
+        <span aria-hidden="true">⌕</span>
+        <input
+          id="search"
+          type="search"
+          placeholder="Find a food stop..."
+          autocomplete="off"
+          aria-label="Search food stops"
+        >
+        <kbd>/</kbd>
+      </label>
+
+      <div class="spot-counter">
+        <span class="counter-number" id="spotCount">8</span>
+        <span>
+          <small>FOOD SPOTS</small>
+          <strong>Pick your next bite!</strong>
+        </span>
+      </div>
+
+    </header>
+
+    <section class="map-frame" aria-label="Interactive BiteMap city">
+
+      <div class="map-viewport" id="viewport">
+
+        <div class="map-world" id="world">
+
+          <img
+            class="map-art"
+            src="assets/city-map.png"
+            alt="Pastel pixel-art city with organized roads, plazas, parks and waterfront"
+          >
+
+          <div class="map-label label-park">RIZAL GARDEN</div>
+          <div class="map-label label-plaza">FOOD QUEST PLAZA</div>
+          <div class="map-label label-water">RIVERSIDE WALK</div>
+          <div class="map-label label-civic">CITY HALL</div>
+          <div class="street-name street-one">LAVENDER AVENUE</div>
+          <div class="street-name street-two">PURPLE STREET</div>
+          <div class="street-name street-three">RIVERSIDE DRIVE</div>
+
+          <div class="markers" id="markers"></div>
+
+        </div>
+      </div>
+
+      <div class="map-controls" aria-label="Map controls">
+        <button id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button>
+        <button id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button>
+        <button id="resetMap" aria-label="Reset map view" title="Reset map">◎</button>
+      </div>
+
+      <div class="map-hint">
+        <span>↔</span> Drag to explore <i>•</i> Scroll to zoom
+      </div>
+
+      <nav class="filters" aria-label="Filter food stops">
+        <button class="filter active" data-filter="All">All</button>
+        <button class="filter" data-filter="Burgers">Burgers</button>
+        <button class="filter" data-filter="Chicken">Chicken</button>
+        <button class="filter" data-filter="Filipino">Filipino</button>
+        <button class="filter" data-filter="Chinese">Chinese</button>
+        <button class="filter" data-filter="Pizza">Pizza</button>
+      </nav>
+
+      <aside
+        class="detail-panel"
+        id="panel"
+        aria-live="polite"
+        aria-label="Restaurant details"
+      >
+        <button
+          class="close-panel"
+          id="closePanel"
+          aria-label="Close restaurant details"
+        >×</button>
+
+        <div id="panelContent"></div>
+      </aside>
+
+      <div class="toast" id="toast" role="status"></div>
+
+    </section>
+
+    <footer class="footer">
+      <span><b>◆</b> QUEZON CITY <i>•</i> PHILIPPINES</span>
+
+      <span>
+        <span class="online-dot"></span>
+        <strong id="footerCount">8</strong>
+        LOCAL FOOD QUEST STOPS
+      </span>
+    </footer>
+
+  </main>
+
+  <script src="eat.js"></script>
+</body>
+</html>
